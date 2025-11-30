@@ -1,3 +1,4 @@
+
 import React, { useState, useRef } from 'react';
 import { Asset, AssetType } from '../types';
 import { generateImagePro, editImage, generateVeoVideo, checkAndRequestApiKey } from '../services/geminiService';
@@ -70,8 +71,8 @@ const AssetStudio: React.FC = () => {
         onClick={() => setActiveTab(id)} 
         className={`flex-1 py-4 text-xs uppercase tracking-widest font-bold transition-all flex items-center justify-center gap-2 ${
             activeTab === id 
-            ? 'border-b-2 border-stone-800 text-stone-800 bg-stone-100' 
-            : 'text-stone-400 hover:text-stone-600 hover:bg-stone-50 border-b-2 border-transparent'
+            ? 'border-b-2 border-stone-500 text-stone-200 bg-[#292524]' 
+            : 'text-stone-500 hover:text-stone-300 hover:bg-[#1c1917] border-b-2 border-transparent'
         }`}
     >
         <Icon size={14} /> {label}
@@ -79,10 +80,10 @@ const AssetStudio: React.FC = () => {
   );
 
   return (
-    <div className="p-8 max-w-7xl mx-auto h-[calc(100vh-2rem)] flex flex-col bg-[#f5f5f4]">
-      <div className="mb-8 border-b border-stone-200 pb-6">
-        <h1 className="text-3xl font-bold text-stone-900 font-serif flex items-center gap-3">
-             <span className="p-2 bg-stone-800 text-stone-50 rounded-md shadow-lg"><ImageIcon size={20} /></span>
+    <div className="p-8 max-w-7xl mx-auto h-[calc(100vh-2rem)] flex flex-col bg-[#0c0a09]">
+      <div className="mb-8 border-b border-stone-800 pb-6">
+        <h1 className="text-3xl font-bold text-stone-100 font-serif flex items-center gap-3">
+             <span className="p-2 bg-stone-800 text-stone-400 rounded-md shadow-lg border border-stone-700"><ImageIcon size={20} /></span>
              Illustration & Media Studio
         </h1>
         <p className="text-stone-500 mt-2 font-light">Generate high-fidelity visual assets and cinematic motion.</p>
@@ -91,9 +92,9 @@ const AssetStudio: React.FC = () => {
       <div className="flex gap-8 flex-1 min-h-0">
         
         {/* Left Control Panel */}
-        <div className="w-[400px] bg-white border border-stone-200 rounded-md flex flex-col shadow-sm overflow-hidden flex-shrink-0">
+        <div className="w-[400px] bg-[#1c1917] border border-stone-800 rounded-md flex flex-col shadow-sm overflow-hidden flex-shrink-0">
             {/* Tabs */}
-            <div className="flex border-b border-stone-200">
+            <div className="flex border-b border-stone-800">
                 <TabButton id="generate" label="Create" icon={Sparkles} />
                 <TabButton id="edit" label="Modify" icon={PenTool} />
                 <TabButton id="video" label="Animate" icon={Film} />
@@ -104,11 +105,11 @@ const AssetStudio: React.FC = () => {
                 {/* Mode Specific Inputs */}
                 {activeTab === 'generate' && (
                     <div className="space-y-6 animate-in slide-in-from-left-4 duration-300">
-                        <div className="bg-[#f0eeeb] p-5 rounded-md border border-[#e7e5e4]">
-                            <h4 className="font-bold text-stone-800 flex items-center gap-2 mb-2 font-serif">
-                                <Sparkles size={16} className="text-amber-700" /> Professional Generation
+                        <div className="bg-[#292524] p-5 rounded-md border border-stone-800">
+                            <h4 className="font-bold text-stone-200 flex items-center gap-2 mb-2 font-serif">
+                                <Sparkles size={16} className="text-amber-600" /> Professional Generation
                             </h4>
-                            <p className="text-xs text-stone-600 leading-relaxed">Leverages Gemini 3 Pro Image for high-resolution cover art and concept visualizations.</p>
+                            <p className="text-xs text-stone-400 leading-relaxed">Leverages Gemini 3 Pro Image for high-resolution cover art and concept visualizations.</p>
                         </div>
                         
                         <div>
@@ -120,8 +121,8 @@ const AssetStudio: React.FC = () => {
                                         onClick={() => setGenSize(s as any)}
                                         className={`flex-1 py-2 text-xs font-bold border rounded-sm transition-all ${
                                             genSize === s 
-                                            ? 'bg-stone-800 text-stone-50 border-stone-800' 
-                                            : 'bg-white text-stone-500 border-stone-200 hover:border-stone-400'
+                                            ? 'bg-stone-800 text-stone-200 border-stone-600' 
+                                            : 'bg-transparent text-stone-500 border-stone-800 hover:border-stone-600 hover:text-stone-300'
                                         }`}
                                     >
                                         {s}
@@ -134,34 +135,34 @@ const AssetStudio: React.FC = () => {
 
                 {(activeTab === 'edit' || activeTab === 'video') && (
                     <div className="space-y-6 animate-in slide-in-from-left-4 duration-300">
-                         <div className={`p-5 rounded-md border bg-[#f0eeeb] border-[#e7e5e4]`}>
-                            <h4 className={`font-bold flex items-center gap-2 mb-2 font-serif text-stone-800`}>
-                                {activeTab === 'edit' ? <ImageIcon size={16} className="text-amber-700"/> : <Video size={16} className="text-amber-700"/>}
+                         <div className={`p-5 rounded-md border bg-[#292524] border-stone-800`}>
+                            <h4 className={`font-bold flex items-center gap-2 mb-2 font-serif text-stone-200`}>
+                                {activeTab === 'edit' ? <ImageIcon size={16} className="text-amber-600"/> : <Video size={16} className="text-amber-600"/>}
                                 {activeTab === 'edit' ? 'Intelligent Modification' : 'Cinematic Animation'}
                             </h4>
-                            <p className={`text-xs text-stone-600 leading-relaxed`}>
+                            <p className={`text-xs text-stone-400 leading-relaxed`}>
                                 {activeTab === 'edit' ? 'Refine existing imagery using natural language instructions.' : 'Transform static concept art into motion video using Veo.'}
                             </p>
                         </div>
 
                         <div 
                             onClick={() => fileInputRef.current?.click()}
-                            className="border-2 border-dashed border-stone-300 rounded-md p-8 text-center cursor-pointer hover:border-stone-800 hover:bg-stone-50 transition-all group"
+                            className="border-2 border-dashed border-stone-800 rounded-md p-8 text-center cursor-pointer hover:border-stone-600 hover:bg-[#292524] transition-all group"
                         >
                             {selectedImage ? (
                                 <div className="relative">
-                                    <img src={selectedImage} alt="Selected" className="max-h-40 mx-auto rounded shadow-sm border border-stone-200" />
-                                    <div className="absolute inset-0 bg-stone-900/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity rounded">
+                                    <img src={selectedImage} alt="Selected" className="max-h-40 mx-auto rounded shadow-sm border border-stone-700" />
+                                    <div className="absolute inset-0 bg-stone-950/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity rounded">
                                         <p className="text-white text-xs font-bold uppercase tracking-wider">Change Source</p>
                                     </div>
                                 </div>
                             ) : (
                                 <>
-                                    <div className="w-12 h-12 bg-stone-100 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-stone-200 transition-colors">
-                                        <ImageIcon className="text-stone-400 group-hover:text-stone-600" />
+                                    <div className="w-12 h-12 bg-stone-900 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-stone-800 transition-colors border border-stone-800">
+                                        <ImageIcon className="text-stone-600 group-hover:text-stone-400" />
                                     </div>
-                                    <p className="text-sm text-stone-600 font-medium">Upload Source Material</p>
-                                    <p className="text-xs text-stone-400 mt-1">Supports High-Res PNG/JPG</p>
+                                    <p className="text-sm text-stone-400 font-medium">Upload Source Material</p>
+                                    <p className="text-xs text-stone-600 mt-1">Supports High-Res PNG/JPG</p>
                                 </>
                             )}
                             <input type="file" ref={fileInputRef} onChange={handleFileUpload} className="hidden" accept="image/*" />
@@ -177,8 +178,8 @@ const AssetStudio: React.FC = () => {
                                             onClick={() => setVeoRatio(r as any)}
                                             className={`flex-1 py-2 text-xs font-bold border rounded-sm transition-all ${
                                                 veoRatio === r 
-                                                ? 'bg-stone-800 text-stone-50 border-stone-800' 
-                                                : 'bg-white text-stone-500 border-stone-200 hover:border-stone-400'
+                                                 ? 'bg-stone-800 text-stone-200 border-stone-600' 
+                                                 : 'bg-transparent text-stone-500 border-stone-800 hover:border-stone-600 hover:text-stone-300'
                                             }`}
                                         >
                                             {r}
@@ -190,12 +191,12 @@ const AssetStudio: React.FC = () => {
                     </div>
                 )}
 
-                <div className="mt-auto pt-6 border-t border-stone-100">
+                <div className="mt-auto pt-6 border-t border-stone-800">
                     <label className="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-2">
                         {activeTab === 'edit' ? 'Modification Instruction' : 'Generation Prompt'}
                     </label>
                     <textarea 
-                        className="w-full p-4 border border-stone-200 rounded-md text-sm focus:ring-1 focus:ring-stone-500 focus:border-stone-500 outline-none resize-none h-32 bg-stone-50 placeholder-stone-400"
+                        className="w-full p-4 border border-stone-800 rounded-md text-sm focus:ring-1 focus:ring-amber-900 focus:border-amber-900 outline-none resize-none h-32 bg-[#0c0a09] text-stone-200 placeholder-stone-600"
                         placeholder={
                             activeTab === 'generate' ? "Describe the scene in detail..." :
                             activeTab === 'edit' ? "e.g., 'Change lighting to sunset'..." :
@@ -208,7 +209,7 @@ const AssetStudio: React.FC = () => {
                     <button 
                         onClick={handleAction}
                         disabled={isGenerating || (activeTab !== 'generate' && !selectedImage)}
-                        className="w-full mt-4 bg-stone-800 hover:bg-stone-700 disabled:bg-stone-300 disabled:cursor-not-allowed text-stone-50 py-3.5 rounded-md text-sm font-bold uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-2"
+                        className="w-full mt-4 bg-stone-200 hover:bg-white disabled:bg-stone-800 disabled:text-stone-600 disabled:cursor-not-allowed text-stone-900 py-3.5 rounded-md text-sm font-bold uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-2"
                     >
                         {isGenerating ? <Loader2 className="animate-spin" size={16} /> : <Wand2 size={16} />}
                         {activeTab === 'generate' ? 'Generate Asset' : activeTab === 'edit' ? 'Execute Edit' : 'Render Video'}
@@ -219,11 +220,11 @@ const AssetStudio: React.FC = () => {
         </div>
 
         {/* Right Gallery / Preview */}
-        <div className="flex-1 bg-stone-200/50 rounded-md border-2 border-dashed border-stone-300 p-8 overflow-y-auto">
+        <div className="flex-1 bg-[#151312] rounded-md border-2 border-dashed border-stone-800 p-8 overflow-y-auto">
              {assets.length === 0 ? (
-                 <div className="h-full flex flex-col items-center justify-center text-stone-400">
-                     <div className="p-4 bg-stone-200 rounded-full mb-4">
-                        <ImageIcon size={32} className="opacity-50 text-stone-500" />
+                 <div className="h-full flex flex-col items-center justify-center text-stone-600">
+                     <div className="p-4 bg-stone-900 rounded-full mb-4 border border-stone-800">
+                        <ImageIcon size={32} className="opacity-50 text-stone-600" />
                      </div>
                      <p className="font-serif text-lg text-stone-500">Asset Library Empty</p>
                      <p className="text-sm mt-1">Generated works will be archived here.</p>
@@ -231,8 +232,8 @@ const AssetStudio: React.FC = () => {
              ) : (
                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                      {assets.map((asset) => (
-                         <div key={asset.id} className="bg-white rounded-md shadow-sm border border-stone-200 overflow-hidden group hover:shadow-md transition-shadow">
-                             <div className="aspect-square bg-stone-900 relative">
+                         <div key={asset.id} className="bg-[#1c1917] rounded-md shadow-sm border border-stone-800 overflow-hidden group hover:border-stone-600 transition-colors">
+                             <div className="aspect-square bg-stone-950 relative">
                                  {asset.type === AssetType.VIDEO ? (
                                     <video src={asset.url} controls className="w-full h-full object-cover" />
                                  ) : (
@@ -251,14 +252,14 @@ const AssetStudio: React.FC = () => {
                                  <div className="flex items-center gap-2 mb-2">
                                      <span className={`text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-sm border ${
                                          asset.type === AssetType.VIDEO 
-                                         ? 'bg-purple-50 text-purple-900 border-purple-100' 
-                                         : 'bg-amber-50 text-amber-900 border-amber-100'
+                                         ? 'bg-purple-900/30 text-purple-300 border-purple-900/50' 
+                                         : 'bg-amber-900/30 text-amber-500 border-amber-900/50'
                                      }`}>
                                          {asset.type}
                                      </span>
-                                     <span className="text-[10px] text-stone-400 font-medium">{asset.createdAt}</span>
+                                     <span className="text-[10px] text-stone-500 font-medium">{asset.createdAt}</span>
                                  </div>
-                                 <p className="text-xs text-stone-600 line-clamp-2 leading-relaxed" title={asset.prompt}>{asset.prompt}</p>
+                                 <p className="text-xs text-stone-400 line-clamp-2 leading-relaxed" title={asset.prompt}>{asset.prompt}</p>
                              </div>
                          </div>
                      ))}

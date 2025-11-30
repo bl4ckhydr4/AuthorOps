@@ -10,8 +10,8 @@ const SidebarItem = ({ to, icon: Icon, label }: { to: string, icon: any, label: 
     className={({ isActive }) =>
       `flex items-center gap-3 px-4 py-3 rounded-md transition-all duration-200 group ${
         isActive 
-          ? 'bg-[#3e352f] text-stone-50 border-l-2 border-amber-600' 
-          : 'text-stone-400 hover:text-stone-100 hover:bg-[#2c2520]'
+          ? 'bg-[#292524] text-stone-50 border-l-2 border-amber-600' 
+          : 'text-stone-400 hover:text-stone-100 hover:bg-[#292524]'
       }`
     }
   >
@@ -28,7 +28,7 @@ const Layout: React.FC<LayoutProps> = ({ onLogout }) => {
   const [isAssistantOpen, setIsAssistantOpen] = useState(false);
 
   return (
-    <div className="flex h-screen bg-[#fcfaf8] text-stone-900 overflow-hidden font-sans">
+    <div className="flex h-screen bg-[#0c0a09] text-stone-200 overflow-hidden font-sans">
       {/* Sidebar */}
       <aside className="w-64 bg-[#1c1917] flex-shrink-0 flex flex-col justify-between border-r border-stone-800 shadow-2xl z-20 relative">
         <div>
@@ -51,7 +51,7 @@ const Layout: React.FC<LayoutProps> = ({ onLogout }) => {
           </nav>
         </div>
 
-        <div className="p-4 border-t border-stone-800/50 space-y-2 bg-[#171412]">
+        <div className="p-4 border-t border-stone-800/50 space-y-2 bg-[#171514]">
              <button 
                 onClick={() => setIsAssistantOpen(true)}
                 className="w-full flex items-center gap-3 px-4 py-3 rounded-md bg-amber-900/20 border border-amber-900/30 text-amber-500 hover:bg-amber-900/40 transition-all mb-2"
@@ -79,7 +79,7 @@ const Layout: React.FC<LayoutProps> = ({ onLogout }) => {
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 overflow-auto bg-[#f5f5f4] relative">
+      <main className="flex-1 overflow-auto bg-[#0c0a09] relative">
          <Outlet />
       </main>
 

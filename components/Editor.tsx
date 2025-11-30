@@ -96,20 +96,20 @@ const Editor: React.FC = () => {
   };
 
   return (
-    <div className="flex h-full bg-[#fdfbf9]">
+    <div className="flex h-full bg-[#0c0a09]">
       {/* Main Editor Area */}
       <div className="flex-1 flex flex-col h-full relative">
         {/* Toolbar */}
-        <div className="h-16 border-b border-stone-200 flex items-center justify-between px-6 bg-[#f5f5f4] shadow-sm z-10">
+        <div className="h-16 border-b border-stone-800 flex items-center justify-between px-6 bg-[#1c1917] shadow-sm z-10">
           <div className="flex items-center gap-3">
-            <span className="font-serif font-bold text-stone-800 text-lg">The Silent Echo</span>
-            <span className="text-stone-300">/</span>
-            <div className="flex items-center gap-2 px-2 py-1 bg-white border border-stone-200 rounded text-xs font-medium text-stone-600 hover:border-stone-400 cursor-pointer">
+            <span className="font-serif font-bold text-stone-200 text-lg">The Silent Echo</span>
+            <span className="text-stone-600">/</span>
+            <div className="flex items-center gap-2 px-2 py-1 bg-stone-900 border border-stone-800 rounded text-xs font-medium text-stone-400 hover:border-stone-600 cursor-pointer transition-colors">
                 <History size={12} />
                 <select 
                     value={version} 
                     onChange={(e) => setVersion(e.target.value)}
-                    className="bg-transparent outline-none cursor-pointer"
+                    className="bg-transparent outline-none cursor-pointer text-stone-400"
                 >
                     <option>v1.2 (Current)</option>
                     <option>v1.1 (Auto-save)</option>
@@ -118,23 +118,23 @@ const Editor: React.FC = () => {
             </div>
           </div>
           <div className="flex items-center gap-2">
-             <button className="p-2 text-stone-500 hover:bg-stone-200 rounded-md transition-colors"><Bold size={18} /></button>
-             <button className="p-2 text-stone-500 hover:bg-stone-200 rounded-md transition-colors"><Italic size={18} /></button>
-             <div className="h-5 w-[1px] bg-stone-300 mx-3"></div>
+             <button className="p-2 text-stone-500 hover:bg-stone-800 hover:text-stone-300 rounded-md transition-colors"><Bold size={18} /></button>
+             <button className="p-2 text-stone-500 hover:bg-stone-800 hover:text-stone-300 rounded-md transition-colors"><Italic size={18} /></button>
+             <div className="h-5 w-[1px] bg-stone-800 mx-3"></div>
              
              <button 
                 onClick={handleExport}
-                className="p-2 text-stone-500 hover:bg-stone-200 hover:text-stone-800 rounded-md transition-colors" title="Export Markdown"
+                className="p-2 text-stone-500 hover:bg-stone-800 hover:text-stone-300 rounded-md transition-colors" title="Export Markdown"
              >
                 <Download size={18} />
              </button>
 
-             <button className="flex items-center gap-2 px-4 py-2 bg-stone-800 text-stone-50 rounded-md text-sm font-medium hover:bg-stone-700 transition-colors shadow-sm ml-2">
+             <button className="flex items-center gap-2 px-4 py-2 bg-stone-200 text-stone-900 rounded-md text-sm font-medium hover:bg-white transition-colors shadow-sm ml-2">
                 <Save size={16} /> Save
              </button>
              <button 
                 onClick={() => setAiSidebarOpen(!aiSidebarOpen)}
-                className={`p-2 rounded-md transition-colors ml-2 ${aiSidebarOpen ? 'bg-amber-100 text-amber-900 border border-amber-200' : 'text-stone-500 hover:bg-stone-200'}`}
+                className={`p-2 rounded-md transition-colors ml-2 ${aiSidebarOpen ? 'bg-amber-900/40 text-amber-500 border border-amber-900/50' : 'text-stone-500 hover:bg-stone-800'}`}
             >
                 <Wand2 size={18} />
              </button>
@@ -142,10 +142,10 @@ const Editor: React.FC = () => {
         </div>
 
         {/* Editor Surface */}
-        <div className="flex-1 relative overflow-hidden bg-[#fdfbf9]">
-            <div className="max-w-4xl mx-auto h-full shadow-sm bg-white border-x border-stone-100">
+        <div className="flex-1 relative overflow-hidden bg-[#0c0a09]">
+            <div className="max-w-4xl mx-auto h-full shadow-2xl bg-[#171514] border-x border-stone-800/50">
                 <textarea 
-                    className="w-full h-full p-12 resize-none focus:outline-none font-serif text-lg leading-loose text-stone-800 bg-transparent placeholder-stone-300 selection:bg-amber-100"
+                    className="w-full h-full p-12 resize-none focus:outline-none font-serif text-lg leading-loose text-stone-300 bg-transparent placeholder-stone-700 selection:bg-amber-900/40 selection:text-amber-100"
                     value={content}
                     onChange={(e) => setContent(e.target.value)}
                     onSelect={handleSelect}
@@ -155,16 +155,16 @@ const Editor: React.FC = () => {
             </div>
             {/* Context Menu / Floating Action */}
             {selectedText && !isLoading && (
-                <div className="absolute top-24 right-24 bg-white shadow-xl border border-stone-200 rounded-md p-1.5 animate-in fade-in zoom-in duration-200 z-10 flex flex-col gap-0.5 w-52">
-                    <div className="text-[10px] font-bold text-stone-400 px-3 py-1.5 uppercase tracking-widest border-b border-stone-100 mb-1">Gemini Tools</div>
-                    <button onClick={() => handleAiAction('rewrite')} className="flex items-center gap-3 px-3 py-2 text-sm text-stone-600 hover:bg-stone-50 hover:text-stone-900 rounded-sm text-left transition-colors">
-                        <RotateCcw size={14} className="text-amber-700" /> Rewrite
+                <div className="absolute top-24 right-24 bg-[#292524] shadow-xl border border-stone-700 rounded-md p-1.5 animate-in fade-in zoom-in duration-200 z-10 flex flex-col gap-0.5 w-52">
+                    <div className="text-[10px] font-bold text-stone-500 px-3 py-1.5 uppercase tracking-widest border-b border-stone-800 mb-1">Gemini Tools</div>
+                    <button onClick={() => handleAiAction('rewrite')} className="flex items-center gap-3 px-3 py-2 text-sm text-stone-400 hover:bg-stone-800 hover:text-stone-200 rounded-sm text-left transition-colors">
+                        <RotateCcw size={14} className="text-amber-600" /> Rewrite
                     </button>
-                     <button onClick={() => handleAiAction('expand')} className="flex items-center gap-3 px-3 py-2 text-sm text-stone-600 hover:bg-stone-50 hover:text-stone-900 rounded-sm text-left transition-colors">
-                        <AlignLeft size={14} className="text-amber-700"/> Expand Scene
+                     <button onClick={() => handleAiAction('expand')} className="flex items-center gap-3 px-3 py-2 text-sm text-stone-400 hover:bg-stone-800 hover:text-stone-200 rounded-sm text-left transition-colors">
+                        <AlignLeft size={14} className="text-amber-600"/> Expand Scene
                     </button>
-                    <button onClick={() => handleAiAction('fix')} className="flex items-center gap-3 px-3 py-2 text-sm text-stone-600 hover:bg-stone-50 hover:text-stone-900 rounded-sm text-left transition-colors">
-                        <Check size={14} className="text-amber-700" /> Fix Proofing
+                    <button onClick={() => handleAiAction('fix')} className="flex items-center gap-3 px-3 py-2 text-sm text-stone-400 hover:bg-stone-800 hover:text-stone-200 rounded-sm text-left transition-colors">
+                        <Check size={14} className="text-amber-600" /> Fix Proofing
                     </button>
                 </div>
             )}
@@ -173,10 +173,10 @@ const Editor: React.FC = () => {
 
       {/* AI Assistant Sidebar */}
       {aiSidebarOpen && (
-        <div className="w-[400px] border-l border-stone-200 bg-[#f5f5f4] flex flex-col shadow-2xl z-20">
-            <div className="p-5 border-b border-stone-200 bg-[#f0eeeb]">
-                <h3 className="font-serif font-bold text-stone-800 flex items-center gap-2 text-lg">
-                    <Wand2 size={18} className="text-amber-700"/> 
+        <div className="w-[400px] border-l border-stone-800 bg-[#1c1917] flex flex-col shadow-2xl z-20">
+            <div className="p-5 border-b border-stone-800 bg-[#171514]">
+                <h3 className="font-serif font-bold text-stone-200 flex items-center gap-2 text-lg">
+                    <Wand2 size={18} className="text-amber-600"/> 
                     Research & Assistant
                 </h3>
                 <p className="text-xs text-stone-500 mt-1 uppercase tracking-wider font-medium">Powered by Gemini 1.5 Pro</p>
@@ -184,12 +184,12 @@ const Editor: React.FC = () => {
 
             <div className="flex-1 overflow-y-auto p-5 space-y-6">
                 {messages.length === 0 && (
-                    <div className="text-center text-stone-400 mt-20 px-6">
-                        <div className="w-12 h-12 bg-stone-200 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <Wand2 size={24} className="text-stone-400" />
+                    <div className="text-center text-stone-600 mt-20 px-6">
+                        <div className="w-12 h-12 bg-stone-800 rounded-full flex items-center justify-center mx-auto mb-4 border border-stone-700">
+                            <Wand2 size={24} className="text-stone-600" />
                         </div>
-                        <p className="mb-2 font-serif text-stone-600 italic">"Good writing is supposed to evoke sensation in the reader..."</p>
-                        <p className="text-xs text-stone-500 uppercase tracking-wide mt-4">Select text to edit or ask questions below.</p>
+                        <p className="mb-2 font-serif text-stone-500 italic">"Good writing is supposed to evoke sensation in the reader..."</p>
+                        <p className="text-xs text-stone-700 uppercase tracking-wide mt-4">Select text to edit or ask questions below.</p>
                     </div>
                 )}
                 
@@ -197,26 +197,26 @@ const Editor: React.FC = () => {
                     <div key={msg.id} className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}>
                         <div className={`max-w-[90%] rounded-md p-4 text-sm leading-relaxed ${
                             msg.role === 'user' 
-                            ? 'bg-stone-800 text-stone-50 shadow-md' 
-                            : 'bg-white border border-stone-200 text-stone-800 shadow-sm'
+                            ? 'bg-stone-800 text-stone-200 shadow-md border border-stone-700' 
+                            : 'bg-[#292524] border border-stone-800 text-stone-300 shadow-sm'
                         }`}>
                             {msg.text}
                         </div>
                         {msg.groundingUrls && msg.groundingUrls.length > 0 && (
                             <div className="mt-2 text-xs flex flex-wrap gap-2">
                                 {msg.groundingUrls.map((url, i) => (
-                                    <a key={i} href={url.uri} target="_blank" rel="noreferrer" className="flex items-center gap-1 bg-stone-200 hover:bg-stone-300 text-stone-700 px-2 py-1 rounded-sm border border-stone-300 transition-colors">
+                                    <a key={i} href={url.uri} target="_blank" rel="noreferrer" className="flex items-center gap-1 bg-stone-900 hover:bg-stone-800 text-stone-400 px-2 py-1 rounded-sm border border-stone-800 transition-colors">
                                         <ExternalLink size={10} /> {url.title}
                                     </a>
                                 ))}
                             </div>
                         )}
-                        <span className="text-[10px] text-stone-400 mt-1.5 font-medium uppercase tracking-wider">{msg.role === 'user' ? 'You' : 'Gemini AI'}</span>
+                        <span className="text-[10px] text-stone-600 mt-1.5 font-medium uppercase tracking-wider">{msg.role === 'user' ? 'You' : 'Gemini AI'}</span>
                     </div>
                 ))}
                 {isLoading && (
                     <div className="flex justify-start">
-                        <div className="bg-white border border-stone-200 rounded-md p-3 shadow-sm flex items-center gap-3">
+                        <div className="bg-[#292524] border border-stone-800 rounded-md p-3 shadow-sm flex items-center gap-3">
                             <Loader2 className="animate-spin text-amber-600" size={16} />
                             <span className="text-xs text-stone-500 font-medium">Analyzing context...</span>
                         </div>
@@ -224,16 +224,16 @@ const Editor: React.FC = () => {
                 )}
             </div>
 
-            <div className="p-4 border-t border-stone-200 bg-white">
+            <div className="p-4 border-t border-stone-800 bg-[#171514]">
                 <form onSubmit={handleChatSubmit} className="relative">
                     <input 
                         type="text" 
                         value={inputValue}
                         onChange={(e) => setInputValue(e.target.value)}
                         placeholder="Inquire..."
-                        className="w-full pl-4 pr-10 py-3 rounded-md border border-stone-300 focus:border-amber-600 focus:ring-1 focus:ring-amber-600 outline-none text-sm bg-stone-50 transition-all font-sans"
+                        className="w-full pl-4 pr-10 py-3 rounded-md border border-stone-800 focus:border-amber-900 focus:ring-1 focus:ring-amber-900 outline-none text-sm bg-[#0c0a09] text-stone-200 placeholder-stone-600 transition-all font-sans"
                     />
-                    <button type="submit" disabled={isLoading} className="absolute right-2 top-2.5 p-1 text-stone-400 hover:text-amber-700 disabled:opacity-50 transition-colors">
+                    <button type="submit" disabled={isLoading} className="absolute right-2 top-2.5 p-1 text-stone-600 hover:text-amber-600 disabled:opacity-50 transition-colors">
                         <Search size={18} />
                     </button>
                 </form>
