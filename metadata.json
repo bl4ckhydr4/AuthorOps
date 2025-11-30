@@ -1,0 +1,8 @@
+{
+  "name": "AuthorOps AI",
+  "description": "A production-ready authoring platform integrating advanced Gemini AI for writing, asset generation, and KDP publishing workflows.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
